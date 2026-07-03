@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-sans: 'Outfit', sans-serif;
+  
+  --bg-primary: #FAF9F6;     /* Ivory/Warm White */
+  --bg-secondary: #F5F4EE;   /* Soft Stone/Beige */
+  --bg-tertiary: #EFEFE9;    /* Deep Stone */
+  
+  --brand-green: #1E2A22;    /* Deep Forest Green */
+  --brand-olive: #4A5340;    /* Muted Olive */
+  --brand-gold: #C5A880;     /* Muted Gold */
+  --brand-bronze: #8C7853;   /* Bronze Accent */
+  
+  --text-charcoal: #1F1F1F;  /* Deep Charcoal */
+  --text-muted: #6C6C68;     /* Warm Muted Gray */
+  --text-light: #8E8E8A;     /* Soft Gray */
+}
+
+@theme inline {
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+  
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-tertiary: var(--bg-tertiary);
+  
+  --color-brand-green: var(--brand-green);
+  --color-brand-olive: var(--brand-olive);
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-bronze: var(--brand-bronze);
+  
+  --color-text-charcoal: var(--text-charcoal);
+  --color-text-muted: var(--text-muted);
+  --color-text-light: var(--text-light);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--brand-gold);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-bronze);
+}
+
+/* Selection highlight */
+::selection {
+  background-color: rgba(197, 168, 128, 0.2);
+  color: var(--brand-green);
+}
+
+/* Global resets & typography defaults */
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-charcoal);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Luxury card shadow and transition */
+.luxury-card {
+  background-color: var(--bg-primary);
+  border: 1px solid rgba(197, 168, 128, 0.15);
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.luxury-card:hover {
+  border-color: rgba(197, 168, 128, 0.4);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(74, 83, 64, 0.04);
+}
+
+/* Custom cursor interaction */
+@media (pointer: fine) {
+  .custom-cursor-hoverable {
+    cursor: none !important;
+  }
+}
+
+/* Animated line underline */
+.hover-underline-gold {
+  position: relative;
+}
+
+.hover-underline-gold::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 1px;
+  bottom: -2px;
+  left: 0;
+  background-color: var(--brand-gold);
+  transform-origin: bottom right;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hover-underline-gold:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+/* Lenis smooth scrolling class resets */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overflow: clip;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
